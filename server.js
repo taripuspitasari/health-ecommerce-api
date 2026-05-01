@@ -9,11 +9,13 @@ import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import path from "path";
 import {fileURLToPath} from "url";
+import helmet from "helmet";
+import {apiLimiter} from "./middlewares/rateLimiter.js";
 
 const app = express(); // instance aplikasi express baru
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
+app.use(helmet()); // enable all default protections
 const swaggerDocument = YAML.load(path.join(__dirname, "swagger.yaml"));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 console.log("API Docs: http://localhost:3000/api-docs");
@@ -28,6 +30,7 @@ if (process.env.NODE_ENV === "development") {
 } // HTTP request logger (biar keliatan siapa aja yang akses API)
 
 // mount routes
+app.use("/api/", apiLimiter);
 app.use("/api/products", productRoutes);
 
 app.use(errorHandler);
