@@ -1,0 +1,205 @@
+openapi: 3.0.0
+info:
+  title: Health E-Commerce API
+  description: |
+    API untuk toko online produk kesehatan (vitamin, suplemen, alat medis, obat-obatan)
+
+    ## Main Feature
+    - CRUD operations untuk produk kesehatan
+    - Filter produk berdasarkan kategori dan harga
+    - Search produk berdasarkan nama atau deskripsi
+    - Error handling yang comprehensive
+
+    ## Base URL
+    - Development: http://localhost:3000
+    - Production:
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: tariforworking@gmail.com
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+
+tags:
+  - name: Products
+    description: Endpoint untuk manajemen produk kesehatan
+
+paths:
+  /api/products:
+    get:
+      tags:
+        - Products
+      summary: Get all products
+      description: Mengambil daftar semua produk kesehatan yang aktif
+      parameters:
+        - name: category
+          in: query
+          description: Filter by product category
+          required: false
+          schema:
+            type: string
+            enum: [Vitamin, Supplement, Medical Equipment, Medicine, Other]
+            example: Vitamin
+
+        - name: minPrice
+          in: query
+          description: Minimum price filter
+          required: false
+          schema:
+            type: number
+            example: 5000
+
+        - name: maxPrice
+          in: query
+          description: Maximum price filter
+          required: false
+          schema:
+            type: number
+            example: 150000
+
+        - name: search
+          in: query
+          description: Search keyword
+          required: false
+          schema:
+            type: string
+            example: vitamin
+
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  count:
+                    type: integer
+                    example: 3
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Product"
+
+    post:
+      tags:
+        - Products
+      summary: Create new product
+      description: Membuat produk baru dalam database
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Product created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Produk berhasil dibuat!
+                  data:
+                    $ref: "#/components/schemas/Product"
+
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/products/{id}:
+    get:
+      tags:
+        - Products
+      summary: Get product by ID
+      description: Mengambil detail satu produk berdasarkan ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Product ID (MongoDB ObjectId)
+          schema:
+            type: string
+            example: "507f1f77bcf86cd799439011"
+
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: "#/components/schemas/Product"
+
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+        manufacturer:
+          type: string
+        isActive:
+          type: boolean
+
+    ProductInput:
+      type: object
+      required: [name, description, category, price, stock, manufacturer]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+        manufacturer:
+          type: string
+
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
