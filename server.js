@@ -11,6 +11,8 @@ import path from "path";
 import {fileURLToPath} from "url";
 import helmet from "helmet";
 import {apiLimiter} from "./middlewares/rateLimiter.js";
+import authRoutes from "./routes/authRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
 const app = express(); // instance aplikasi express baru
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +34,8 @@ if (process.env.NODE_ENV === "development") {
 // mount routes
 app.use("/api/", apiLimiter);
 app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use(errorHandler);
 

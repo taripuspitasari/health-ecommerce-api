@@ -1,5 +1,5 @@
 import axios from "axios";
-import Product from "../models/Product";
+import Product from "../models/Product.js";
 
 class AIService {
   constructor() {
@@ -154,4 +154,3 @@ JAWABAN:`;
 }
 
 export default new AIService();
-// import aiService from './AIService.js';

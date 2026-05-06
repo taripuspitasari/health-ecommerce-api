@@ -7,7 +7,7 @@ import {
   updateProduct,
 } from "../controllers/productController.js";
 import {authenticateToken} from "../middlewares/authenticateToken.js";
-import {authorizeRole} from "../middlewares/authorize.js";
+import {authorizeRole, authorizePermission} from "../middlewares/authorize.js";
 
 const router = express.Router();
 

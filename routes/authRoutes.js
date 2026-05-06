@@ -1,8 +1,8 @@
 import express from "express";
-import {authenticateToken} from "../middlewares/authenticateToken";
-import User from "../models/User";
-import {loginLimiter} from "../middlewares/rateLimiter";
-import {registerValidation} from "../middlewares/validators/authValidator";
+import {authenticateToken} from "../middlewares/authenticateToken.js";
+import User from "../models/User.js";
+import {loginLimiter} from "../middlewares/rateLimiter.js";
+import {registerValidation} from "../middlewares/validators/authValidator.js";
 import {validationResult} from "express-validator";
 import mongoSanitize from "mongo-sanitize";
 
@@ -34,3 +34,5 @@ router.get("/profile", authenticateToken, async (req, res) => {
   const user = await User.findById(req.user.userId);
   res.json({user});
 });
+
+export default router;
