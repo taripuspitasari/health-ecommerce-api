@@ -1,4 +1,5 @@
 import Product from "../models/Product.js";
+import kemenkesService from "../services/kemenkesService.js";
 
 // ===================================
 // CREATE - Bikin produk baru
@@ -114,4 +115,18 @@ export const deleteProduct = async (req, res, next) => {
   }
 };
 
-// export default productController;
+export const syncProducts = async (req, res, next) => {
+  try {
+    const result = await kemenkesService.syncToDatabase();
+    res.status(200).json({
+      success: true,
+      message: result.message,
+      data: {
+        newProducts: result.newProducts,
+        skippedProducts: result.skippedProducts,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
