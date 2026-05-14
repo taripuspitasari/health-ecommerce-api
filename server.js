@@ -13,6 +13,7 @@ import helmet from "helmet";
 import {apiLimiter} from "./middlewares/rateLimiter.js";
 import authRoutes from "./routes/authRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 const app = express(); // instance aplikasi express baru
 const __filename = fileURLToPath(import.meta.url);
@@ -36,6 +37,7 @@ app.use("/api/", apiLimiter);
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/payment", paymentRoutes);
 
 app.use(errorHandler);
 

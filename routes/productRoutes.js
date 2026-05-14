@@ -12,7 +12,8 @@ import {authorizeRole, authorizePermission} from "../middlewares/authorize.js";
 
 const router = express.Router();
 
-router.post("/sync", authenticateToken, authorizeRole("admin"), syncProducts);
+// router.post("/sync", authenticateToken, authorizeRole("admin"), syncProducts);
+router.post("/sync", syncProducts);
 router.get("/", getAllProducts);
 router.get("/:id", getProductById);
 router.post(

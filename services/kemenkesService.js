@@ -72,7 +72,7 @@ class KemenkesService {
     try {
       console.log("Starting kemenkes sync...");
       // fetch medications
-      const result = await this.getMedications("", 50);
+      const result = await this.getMedications("", 15);
 
       if (!result.success) {
         throw new Error(result.message);
