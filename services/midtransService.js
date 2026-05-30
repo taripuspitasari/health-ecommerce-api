@@ -91,11 +91,16 @@ class MidtransService {
     let orderStatus;
 
     if (transactionStatus === "capture") {
-      orderStatus = fraudStatus === "accept" ? "paid" : "fraud";
+      orderStatus = fraudStatus === "accept" ? "paid" : "failed";
     } else if (transactionStatus === "settlement") {
       orderStatus = "paid";
     } else if (transactionStatus === "pending") {
       orderStatus = "pending";
+    } else if (
+      transactionStatus === "refund" ||
+      transactionStatus === "partial_refund"
+    ) {
+      orderStatus = "cancelled";
     } else if (
       transactionStatus === "deny" ||
       transactionStatus === "cancel" ||
@@ -111,6 +116,7 @@ class MidtransService {
       status: orderStatus,
       paymentType: notification.payment_type,
       grossAmount: notification.gross_amount,
+      transactionStatus: notification.transaction_status,
     };
   }
 }
