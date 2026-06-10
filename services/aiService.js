@@ -1,5 +1,8 @@
 import axios from "axios";
 import Product from "../models/Product.js";
+import {RateLimiter} from "../utils/rateLimiter.js";
+
+const geminiLimiter = new RateLimiter(60, 60 * 1000);
 
 class AIService {
   constructor() {
@@ -67,6 +70,7 @@ INSTRUKSI JAWABAN:
 JAWABAN:`;
 
       // 5. call gemini api
+      await geminiLimiter.wait();
       const response = await axios.post(
         `${this.geminiURL}?key=${this.apiKey}`,
         {

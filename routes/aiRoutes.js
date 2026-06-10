@@ -9,8 +9,10 @@ const aiLimiter = rateLimit({
   max: 10,
   message: {
     success: false,
-    message: "Terlalu banyak pertanyaan AI. Silakan tunggu sebentar.",
+    message: "AI quota exceeded. Please wait.",
   },
+  standardHeaders: true,
+  legacyHeaders: true,
 });
 
 router.post("/ask", authenticateToken, aiLimiter, askAI);
