@@ -1,5 +1,6 @@
 import axios from "axios";
 import Product from "../models/Product.js";
+import {retryWithBackoff} from "../utils/retryHelper.js";
 
 /*
     /Medication - Daftar obat-obatan
@@ -48,6 +49,14 @@ class KemenkesService {
           process.env.NODE_ENV === "development" ? error.message : undefined,
       };
     }
+  }
+
+  async getMedicationsWithRetry(searchQuery = "", limit = 10) {
+    return retryWithBackoff(
+      () => this.getMedications(searchQuery, limit),
+      3,
+      1000,
+    );
   }
 
   transformFHIRData(fhirResponse) {

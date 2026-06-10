@@ -3,6 +3,7 @@ import {
   createProduct,
   deleteProduct,
   getAllProducts,
+  getMedications,
   getProductById,
   syncProducts,
   updateProduct,
@@ -12,8 +13,6 @@ import {authorizeRole, authorizePermission} from "../middlewares/authorize.js";
 
 const router = express.Router();
 
-// router.post("/sync", authenticateToken, authorizeRole("admin"), syncProducts);
-router.post("/sync", syncProducts);
 router.get("/", getAllProducts);
 router.get("/:id", getProductById);
 router.post(
@@ -24,5 +23,12 @@ router.post(
 );
 router.put("/:id", updateProduct);
 router.delete("/:id", authenticateToken, authorizeRole("admin"), deleteProduct);
+router.get("/kemenkes/medications", authenticateToken, getMedications);
+router.post(
+  "/kemenkes/sync",
+  authenticateToken,
+  authorizeRole("admin"),
+  syncProducts,
+);
 
 export default router;

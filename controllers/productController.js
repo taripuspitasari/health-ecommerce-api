@@ -130,3 +130,13 @@ export const syncProducts = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getMedications = async (req, res, next) => {
+  try {
+    const {search = "", limit = 10} = req.query;
+    const result = await kemenkesService.getMedicationsWithRetry(search, limit);
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+};
