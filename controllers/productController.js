@@ -1,4 +1,5 @@
 import Product from "../models/Product.js";
+import cloudinaryService from "../services/cloudinaryService.js";
 import kemenkesService from "../services/kemenkesService.js";
 
 // ===================================
@@ -138,5 +139,35 @@ export const getMedications = async (req, res, next) => {
     res.json(result);
   } catch (error) {
     next(error);
+  }
+};
+
+export const uploadProductImage = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "No file uploaded",
+      });
+    }
+    const result = await cloudinaryService.uploadImage(req.file);
+    res.json(result);
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const deleteImage = async (req, res) => {
+  try {
+    const result = await cloudinaryService.deleteImage(req.params.publicId);
+    res.json(result);
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message,
+    });
   }
 };

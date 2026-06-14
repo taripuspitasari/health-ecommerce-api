@@ -34,6 +34,13 @@ const userSchema = new mongoose.Schema(
       },
       default: "user",
     },
+    profilePicture: {
+      type: String,
+      default: "/images/default-avatar.png",
+    },
+    profilePicturePublicId: {
+      type: String,
+    },
   },
   {timestamps: true},
 );

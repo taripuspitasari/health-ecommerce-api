@@ -45,6 +45,15 @@ const productSchema = new mongoose.Schema(
       type: String,
       default: "/images/default-product.jpg",
     },
+    imagePublicId: {
+      type: String, // cloudinary public id
+    },
+    imageVariants: {
+      thumbnail: String,
+      medium: String,
+      large: String,
+      original: String,
+    },
     isActive: {
       type: Boolean,
       default: true,

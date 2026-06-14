@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import User from "../models/User";
+import cloudinaryService from "../services/cloudinaryService.js";
 
 export async function login(email, password) {
   try {
@@ -49,3 +50,21 @@ export async function login(email, password) {
     };
   }
 }
+
+export const uploadProfilePhoto = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "No file uploaded",
+      });
+    }
+    const result = await cloudinaryService.uploadProfilePhoto(req.file);
+    res.json(result);
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
